@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "order_id": 10891,
+  "scenario_id": "#01902",
+  "scenario_tag": "dashboard-financial-statements",
+  "difficulty": "hard",
+  "project_slug": "financial-statements-dashboard-01902",
+  "brand_title": "明账通 (LedgerLens CFO)",
+  "fictional_entity": {
+    "name_zh": "恒川精工集团",
+    "name_en": "Hengchuan Precision Manufacturing Group",
+    "code": "SYN-01902",
+    "seed": 1902,
+    "period_range": "2023Q1-2025Q4",
+    "planted_turning_points": [
+      "2024Q3:ar_turnover_slowdown",
+      "2025Q1:gross_margin_recovery"
+    ]
+  },
+  "repo_tree_sha256": "6f196015b7267351c948576d5fe40e7507b1d0971bff1e4d34f4b6b57ace6618",
+  "files_count": 21,
+  "files": {
+    "01_prompt/requirements.md": {
+      "sha256": "20d96c86e8a036bf5589491a2ad5c9501a7d2646a5dc3794e70cf3f69a91a05a",
+      "bytes": 11916
+    },
+    "02_inputs/accounting_rules.json": {
+      "sha256": "6c25bc723717aa64cbbe20a3a2d3dbff8acd29bdab6b22e7e65707066bd74309",
+      "bytes": 4238
+    },
+    "02_inputs/checksums.json": {
+      "sha256": "1be9c63ca07817f0c7f23d5175a9a818c4bcaff3aa71e4d0a56a4bda8e1fb427",
+      "bytes": 422
+    },
+    "02_inputs/generate_financial_model.py": {
+      "sha256": "a57cf617ac17dafc43e99745c123c42852e02e5e5d493808036d153ee56148f1",
+      "bytes": 44786
+    },
+    "02_inputs/layout_wireframe.svg": {
+      "sha256": "49a9717f99cc6b68f7af565952c691664f9d01f26607c3c9d1585a7c45363e11",
+      "bytes": 10271
+    },
+    "02_inputs/statements_12q.json": {
+      "sha256": "dcfef552a82d5113e292283d9ae7f3aef9c140a7993eac7654166d347b3b0c1c",
+      "bytes": 46093
+    },
+    "02_inputs/statements_summary.csv": {
+      "sha256": "125229dfcf898bb42a1c49337f3e3c75f90bc04dfd1b8e2685aec04647511d33",
+      "bytes": 3855
+    },
+    "03_reference_solution/BUILD_AND_RUN.md": {
+      "sha256": "72780c322ad7e2834937d8cf55b568c09c0ab10d35b657b06cc84ad72c94c826",
+      "bytes": 4956
+    },
+    "03_reference_solution/data/accounting_rules.json": {
+      "sha256": "6c25bc723717aa64cbbe20a3a2d3dbff8acd29bdab6b22e7e65707066bd74309",
+      "bytes": 4238
+    },
+    "03_reference_solution/data/statements_12q.json": {
+      "sha256": "dcfef552a82d5113e292283d9ae7f3aef9c140a7993eac7654166d347b3b0c1c",
+      "bytes": 46093
+    },
+    "03_reference_solution/index.html": {
+      "sha256": "cd6a953592f87607a7e2cefe761966dfe950fae7c4174d175a46f89182388f19",
+      "bytes": 17072
+    },
+    "03_reference_solution/src/accounting_engine.js": {
+      "sha256": "9e317c141aad1ecfd63b0c9738f9a96755621fb7cf64ece7b792db5abb7b56d6",
+      "bytes": 71953
+    },
+    "03_reference_solution/src/app.js": {
+      "sha256": "cc26142712e41dd2597c77fb03081b7d292c41dbf50467a2ceb1ae0e2c8af41d",
+      "bytes": 40774
+    },
+    "03_reference_solution/src/finance_svg.js": {
+      "sha256": "9b441cc7b07e7f8b43069c8ca4b319f862670dce7e12d8099f674017e3050bf6",
+      "bytes": 31226
+    },
+    "03_reference_solution/styles/cfo.css": {
+      "sha256": "431ff57e2802779cfbf0a5c759338182dde3a5c39e546b92ce07bfcd1f10a3c4",
+      "bytes": 26026
+    },
+    "04_rubric/rubric.json": {
+      "sha256": "876190aa0a0921b7682111dbe739879b70ac1fe6bd863fa920370f08b6ffc2ac",
+      "bytes": 21942
+    },
+    "04_rubric/rubric.md": {
+      "sha256": "3238ad40bfeaec274bacc1ca12243bad37dae10dfb33b3dba50a2437ef435e97",
+      "bytes": 8565
+    },
+    "04_rubric/verification_report.md": {
+      "sha256": "ba8c65a95f0546d35dbcb5432a198027f737eb2cdc222bc6f6ef027522f6ff3a",
+      "bytes": 9296
+    },
+    "04_rubric/verify_solution.mjs": {
+      "sha256": "11cebb480891cb2554cfef21292779f3d37bd9e753ea0b09c3a79a3dfc1b7af4",
+      "bytes": 22134
+    },
+    "LICENSE_AND_PROVENANCE.md": {
+      "sha256": "424aef32155f482e6992fe04cd6cea6a7cd994a6bc80445d672af3b737088e98",
+      "bytes": 6886
+    },
+    "README.md": {
+      "sha256": "b1b1951eac5d77013b77387e4f142737ca8fba542117bf1cc6b231cf7444f475",
+      "bytes": 4905
+    }
+  }
+}

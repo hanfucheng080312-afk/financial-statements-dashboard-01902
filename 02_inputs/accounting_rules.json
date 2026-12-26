@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "01902",
+  "order_id": 10891,
+  "seed": 1902,
+  "company": {
+    "name_zh": "恒川精工集团",
+    "name_en": "Hengchuan Precision Manufacturing Group",
+    "stock_code_fictional": "SYN-01902",
+    "industry": "精密制造与工业母机传动部件",
+    "reporting_standard": "中国企业会计准则（模拟合成脱敏口径）",
+    "currency": "CNY",
+    "unit": "万元",
+    "disclaimer": "本数据集为固定种子(seed=1902)程序生成的100%虚构合成企业财务数据，不关联任何真实上市公司或个人隐私。"
+  },
+  "reconciliation_tolerances": {
+    "balance_sheet_max_diff_wan": 0.01,
+    "cash_flow_max_diff_wan": 0.01,
+    "retained_earnings_max_diff_wan": 0.01,
+    "dupont_roe_max_diff": 0.0001,
+    "waterfall_sum_max_diff_wan": 0.01
+  },
+  "formulas": {
+    "gross_profit": "营业收入 - 营业成本",
+    "gross_margin": "毛利 / 营业收入",
+    "operating_profit": "毛利 - 研发费用 - 销售费用 - 管理费用 - 财务费用 + 其他收益",
+    "net_income": "营业利润 - 所得税费用",
+    "net_margin": "净利润 / 营业收入",
+    "total_assets": "流动资产合计 + 非流动资产合计",
+    "total_liabilities": "流动负债合计 + 非流动负债合计",
+    "total_equity": "实收资本 + 资本公积 + 未分配利润",
+    "balance_sheet_identity": "资产总计 ≡ 负债合计 + 所有者权益合计",
+    "cfo_indirect": "净利润 + 折旧与摊销 - Δ应收账款 - Δ存货 - Δ其他流动资产 + Δ应付账款 + Δ其他流动负债 + Δ其他非流动负债",
+    "cfi": "-资本开支(购建固定及无形资产) + 其他投资现金流",
+    "cff": "Δ短期借款 + Δ长期借款 - 分配股利支付的现金",
+    "cash_flow_identity": "期末货币资金 ≡ 期初货币资金 + CFO + CFI + CFF",
+    "retained_earnings_identity": "期末未分配利润 ≡ 期初未分配利润 + 净利润 - 分配股利",
+    "fcf": "经营活动现金流净额(CFO) - 资本开支(CapEx)",
+    "cash_to_net_income": "经营活动现金流净额(CFO) / 净利润",
+    "dupont_roe": "ROE = 销售净利率 × 总资产周转率 × 权益乘数",
+    "dupont_roe_annualized": "年化ROE = 销售净利率 × 年化总资产周转率 × 权益乘数 (单季年化系数=4, 年度=1)",
+    "dso": "(期末应收账款 / 当期营业收入) × 期间天数 (单季90天, 年度360天)",
+    "dio": "(期末存货 / 当期营业成本) × 期间天数 (单季90天, 年度360天)",
+    "dpo": "(期末应付账款 / 当期营业成本) × 期间天数 (单季90天, 年度360天)",
+    "ccc": "现金转换周期(CCC) = DSO + DIO - DPO",
+    "debt_to_asset_ratio": "负债合计 / 资产总计"
+  },
+  "alert_thresholds": {
+    "ar_slowdown_dso_qoq_jump_days": 15.0,
+    "ar_slowdown_dso_abs_days": 82.0,
+    "ar_slowdown_cfo_to_ni_min": 0.65,
+    "gross_margin_recovery_qoq_pp": 2.5,
+    "debt_ratio_redline_pct": 60.0,
+    "min_safe_cash_wan": 20000.0
+  },
+  "stress_test_bounds": {
+    "dso_delta_days": {
+      "min": -25,
+      "max": 35,
+      "step": 1,
+      "default": 0
+    },
+    "dio_delta_days": {
+      "min": -25,
+      "max": 35,
+      "step": 1,
+      "default": 0
+    },
+    "dpo_delta_days": {
+      "min": -20,
+      "max": 25,
+      "step": 1,
+      "default": 0
+    },
+    "material_cost_pct": {
+      "min": -10,
+      "max": 10,
+      "step": 0.5,
+      "default": 0
+    }
+  },
+  "planted_turning_points": [
+    {
+      "id": "TP-2024Q3-AR",
+      "period": "2024Q3",
+      "type": "ar_turnover_slowdown",
+      "severity": "warning",
+      "title": "2024Q3 应收账款周转放缓预警",
+      "summary": "下游整机大客户结算账期阶段性拉长，DSO 环比跃升超 20 天至约 89 天，应收账款占用显著增加导致当季 CFO 与净现比明显承压。"
+    },
+    {
+      "id": "TP-2025Q1-GM",
+      "period": "2025Q1",
+      "type": "gross_margin_recovery",
+      "severity": "positive",
+      "title": "2025Q1 毛利率修复拐点",
+      "summary": "高附加值五轴主轴产品放量叠加特种合金原材料价格回落，综合毛利率较 2024Q4 谷底显著修复逾 3.5 个百分点，盈利能力重回上行通道。"
+    }
+  ]
+}

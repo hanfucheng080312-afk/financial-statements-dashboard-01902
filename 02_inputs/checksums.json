@@ -1,0 +1,9 @@
+{
+  "seed": 1902,
+  "files": {
+    "statements_12q.json": "dcfef552a82d5113e292283d9ae7f3aef9c140a7993eac7654166d347b3b0c1c",
+    "statements_summary.csv": "125229dfcf898bb42a1c49337f3e3c75f90bc04dfd1b8e2685aec04647511d33",
+    "accounting_rules.json": "6c25bc723717aa64cbbe20a3a2d3dbff8acd29bdab6b22e7e65707066bd74309",
+    "layout_wireframe.svg": "49a9717f99cc6b68f7af565952c691664f9d01f26607c3c9d1585a7c45363e11"
+  }
+}

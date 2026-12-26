@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "01902",
+  "order_id": 10891,
+  "title": "明账通（LedgerLens CFO）制造业集团三表联动与杜邦分析财务报表看板 — 32项二元验收 Rubric",
+  "scoring_policy": "全部 32 项均为严格二元（是=1 / 否=0）判定条件，无模糊打分档位；覆盖视觉与排版 10 项、功能与交互 12 项、定量计算/边界/结构 10 项，并完整映射 REQ-01 至 REQ-18。",
+  "summary_counts": {
+    "total": 32,
+    "visual": 10,
+    "functional": 12,
+    "quantitative": 10
+  },
+  "items": [
+    {
+      "id": "V-01",
+      "dimension": "visual",
+      "req_refs": ["REQ-01"],
+      "title": "审计级浅色配色与信息层级清晰",
+      "operation_path": "在桌面浏览器（>=1280px）打开 index.html，观察顶部导航栏、深色勾稽条、警告栏、KPI 卡片区、四大分析卡片与压力测试台。",
+      "expected_threshold": "浅灰背景与纯白卡片边界清晰，深石板蓝主标题与正负红绿语义色一眼可辨，无霓虹刺眼底色或文字被截断。",
+      "yes_no_criterion": "页面整体是否呈现克制专业的浅色 CFO 研报风格且 6 大功能分区层次分明、无文字重叠或截断？（是/否）",
+      "automated_check_id": "css_tokens_present"
+    },
+    {
+      "id": "V-02",
+      "dimension": "visual",
+      "req_refs": ["REQ-01", "REQ-04"],
+      "title": "财务数字等宽右对齐（tabular-nums）",
+      "operation_path": "检查 6 张 KPI 卡片数值与三大核心报表数值列，确认样式声明及视觉对齐效果。",
+      "expected_threshold": "所有表格数值列均应用 font-variant-numeric: tabular-nums 且右对齐，千分位小数点上下严格对齐。",
+      "yes_no_criterion": "报表所有金额与百分比列是否全部采用等宽数字右对齐且小数点纵向整齐？（是/否）",
+      "automated_check_id": "css_tabular_nums"
+    },
+    {
+      "id": "V-03",
+      "dimension": "visual",
+      "req_refs": ["REQ-01"],
+      "title": "三断点响应式布局无横向滚动溢出",
+      "operation_path": "分别在 1440px、1024px、390px 视口宽度下浏览整页。",
+      "expected_threshold": "1440px 下 KPI 为 6 列、核心区为双列；1024px 下 KPI 折为 3 列、核心区单列；390px 下 KPI 折为 2 列，主页面 body 无异常横向溢出（仅表格容器内部可横滑）。",
+      "yes_no_criterion": "在桌面、平板、移动三个断点下整页是否均无破版、元素重叠或非预期的页面级横向溢出？（是/否）",
+      "automated_check_id": "css_responsive_breakpoints"
+    },
+    {
+      "id": "V-04",
+      "dimension": "visual",
+      "req_refs": ["REQ-02"],
+      "title": "顶部实时三表勾稽平衡盾牌显著可见",
+      "operation_path": "查看顶部固定导航栏下方 #reconcile-strip 状态条。",
+      "expected_threshold": "展示绿色「✓ 三表严格勾稽平衡」徽章及资产负债、现金流、未分配利润、杜邦 4 项精确误差值。",
+      "yes_no_criterion": "顶部勾稽状态条是否清晰展示绿色平衡徽章与 4 项数值误差且无需滚动即可看到？（是/否）",
+      "automated_check_id": null
+    },
+    {
+      "id": "V-05",
+      "dimension": "visual",
+      "req_refs": ["REQ-04"],
+      "title": "六维 KPI 卡片含双对比徽章与迷你趋势线",
+      "operation_path": "检查 #kpi-grid 中 6 张核心卡片（营收、净利、毛利率、ROE、FCF、CCC）。",
+      "expected_threshold": "每张卡片同时呈现大字主值、同比/环比语义色徽章与带当期圆点高亮的原生 SVG 迷你走势图。",
+      "yes_no_criterion": "6 张 KPI 卡片是否均完整呈现主值、同环比语义着色徽章及渲染正常的 SVG 迷你折线？（是/否）",
+      "automated_check_id": "svg_render_sparkline"
+    },
+    {
+      "id": "V-06",
+      "dimension": "visual",
+      "req_refs": ["REQ-07"],
+      "title": "净利润变动归因瀑布图视觉闭合与色彩语义正确",
+      "operation_path": "查看模块二 #waterfall-stage 原生 SVG 瀑布图。",
+      "expected_threshold": "基准期与本期净利柱使用深蓝/钴蓝，正贡献因子为翡翠绿、负拖累因子为赤红，相邻柱体以虚线连接，数值标签无互相覆盖。",
+      "yes_no_criterion": "净利润归因瀑布图是否具备正确红绿语义着色、阶梯虚线连接且标签清晰无遮挡？（是/否）",
+      "automated_check_id": "svg_render_waterfall"
+    },
+    {
+      "id": "V-07",
+      "dimension": "visual",
+      "req_refs": ["REQ-08"],
+      "title": "杜邦分析树三级拓扑与乘号标识清晰",
+      "operation_path": "查看模块三 #dupont-tree-stage 原生 SVG 拓扑树。",
+      "expected_threshold": "顶层 ROE、中层 3 节点（带两个 × 连接圆徽章）与底层 6 驱动节点呈对称树形贝塞尔连线排布，选中节点具明显蓝框高亮。",
+      "yes_no_criterion": "杜邦分析树是否完整呈现 1→3→6 三级拓扑结构、乘号标识与清晰选中态高亮？（是/否）",
+      "automated_check_id": "svg_render_dupont"
+    },
+    {
+      "id": "V-08",
+      "dimension": "visual",
+      "req_refs": ["REQ-10"],
+      "title": "现金流双轴图图例、参考线与异常红圈醒目",
+      "operation_path": "查看模块四 #cashflow-stage 原生 SVG 双轴图。",
+      "expected_threshold": "顶部图例明确区分左轴 CFO/FCF 柱状与右轴净现比折线，含 1.0x 虚线健康参考线，且 2024Q3 异常点带明显红色虚线圈标。",
+      "yes_no_criterion": "现金流双轴图是否同时清晰标出左右坐标轴单位、1.0x 参考线及 2024Q3 异常红圈？（是/否）",
+      "automated_check_id": "svg_render_cashflow"
+    },
+    {
+      "id": "V-09",
+      "dimension": "visual",
+      "req_refs": ["REQ-14"],
+      "title": "压力测试基准 vs 模拟对比条形图直观易读",
+      "operation_path": "在模块五拖动任意滑块，观察右侧 #stress-chart-stage 对比条形图。",
+      "expected_threshold": "灰色基准条与红/绿模拟条成对并列展示 FCF、净利润、CCC 三项变化，正负方向与改善/承压颜色语义准确（CCC 缩短为绿、拉长为红）。",
+      "yes_no_criterion": "压力测试对比条形图是否准确用红绿色区分改善与承压方向且正负轴渲染正常？（是/否）",
+      "automated_check_id": "svg_render_stress"
+    },
+    {
+      "id": "V-10",
+      "dimension": "visual",
+      "req_refs": ["REQ-01", "REQ-18"],
+      "title": "打印样式与键盘焦点轮廓视觉达标",
+      "operation_path": "使用键盘 Tab 遍历控件并检查焦点轮廓；打开浏览器打印预览检查排版。",
+      "expected_threshold": "所有可聚焦控件具备清晰 2px 蓝色 :focus-visible 外框；@media print 自动隐藏操作按钮并避免卡片被拦腰截断。",
+      "yes_no_criterion": "页面是否具备清晰的键盘焦点轮廓与整洁的打印样式定义？（是/否）",
+      "automated_check_id": "css_a11y_and_print"
+    },
+    {
+      "id": "F-01",
+      "dimension": "functional",
+      "req_refs": ["REQ-03"],
+      "title": "单季 / 累计 YTD / 年度三口径联动切换",
+      "operation_path": "依次点击顶部「单季」「累计 YTD」「年度」并切换期间下拉框。",
+      "expected_threshold": "下拉列表随口径自动更新（12 季度或 3 财年），KPI、三表、瀑布图、杜邦树、顶部勾稽条与压力测试基准同步重算。",
+      "yes_no_criterion": "切换单季/累计 YTD/年度口径与期间后，全页面所有数据模块是否均无报错地同步更新？（是/否）",
+      "automated_check_id": "ytd_comparative_rigor"
+    },
+    {
+      "id": "F-02",
+      "dimension": "functional",
+      "req_refs": ["REQ-05"],
+      "title": "三大报表切换与分组展开/折叠控制",
+      "operation_path": "切换利润表 IS / 资产负债表 BS / 现金流量表 CFS；点击分组标题、「全部折叠」与「全部展开」。",
+      "expected_threshold": "三表内容准确切换；点击分组按钮可独立收起/展开对应明细并同步更新 aria-expanded 属性；一键全部折叠/展开有效。",
+      "yes_no_criterion": "三表 Tab 切换以及单组/全局展开折叠交互是否全部生效？（是/否）",
+      "automated_check_id": "statement_rows_provenance"
+    },
+    {
+      "id": "F-03",
+      "dimension": "functional",
+      "req_refs": ["REQ-06"],
+      "title": "报表科目即时搜索与空结果友好提示",
+      "operation_path": "在 #stmt-search 输入「毛利」「应收」及不存在词「量子计算」。",
+      "expected_threshold": "输入有效关键字时即时过滤显示匹配科目；输入不存在词时显示明确的中文空状态提示而不报错。",
+      "yes_no_criterion": "科目搜索框是否支持即时过滤并在无匹配项时展示友好提示？（是/否）",
+      "automated_check_id": "app_xss_and_keyboard_a11y"
+    },
+    {
+      "id": "F-04",
+      "dimension": "functional",
+      "req_refs": ["REQ-06"],
+      "title": "财务单元格悬停/聚焦显示公式与跨表勾稽溯源",
+      "operation_path": "鼠标悬停或键盘 Tab 聚焦任意报表科目行（如归母净利润、货币资金、未分配利润）。",
+      "expected_threshold": "同时弹出悬浮气泡并刷新底部 #formula-inspector，完整呈现会计公式、当期代入算式与跨表勾稽说明。",
+      "yes_no_criterion": "悬停或聚焦报表科目行时，是否清晰呈现该科目的精确公式、代入数值与跨表勾稽关系？（是/否）",
+      "automated_check_id": "statement_rows_provenance"
+    },
+    {
+      "id": "F-05",
+      "dimension": "functional",
+      "req_refs": ["REQ-07"],
+      "title": "瀑布图同比（YoY）/ 环比（QoQ）切换与因子交互",
+      "operation_path": "在模块二切换「同比 YoY 归因」与「环比 QoQ 归因」，悬停并点击单个因子柱体。",
+      "expected_threshold": "切换基准后瀑布图和底部闭合核验脚注即时重算；悬停显示该因子精确贡献与解释；点击可高亮锁定单个因子。",
+      "yes_no_criterion": "瀑布图是否支持 YoY/QoQ 基准切换、悬停详情提示与点击高亮联动？（是/否）",
+      "automated_check_id": "waterfall_sum_closure_all_pairs"
+    },
+    {
+      "id": "F-06",
+      "dimension": "functional",
+      "req_refs": ["REQ-09"],
+      "title": "杜邦节点点击联动 12 季度趋势图与报表科目跳转",
+      "operation_path": "点击杜邦树中的「DSO 应收天数」「综合毛利率」「资产负债率」等节点，再点击「定位至报表科目 ↗」。",
+      "expected_threshold": "下方趋势图立即切换为对应指标 12 季度走势；点击跳转按钮后自动切至对应报表 Tab、展开分组、滚动并高亮目标科目行。",
+      "yes_no_criterion": "点击杜邦节点是否实时联动历史趋势图并能一键定位高亮对应三表科目？（是/否）",
+      "automated_check_id": "svg_render_trend"
+    },
+    {
+      "id": "F-07",
+      "dimension": "functional",
+      "req_refs": ["REQ-10"],
+      "title": "现金流双轴图季度/年度粒度切换与点击下钻",
+      "operation_path": "在模块四切换「12 季度」与「3 财年」，点击 2024Q3 柱体。",
+      "expected_threshold": "视图在 12 季度与 3 财年间正确切换；点击任意柱体后全局看板切换至对应期间。",
+      "yes_no_criterion": "现金流双轴图是否支持 12 季度/3 财年切换且点击柱体能联动切换全局期间？（是/否）",
+      "automated_check_id": null
+    },
+    {
+      "id": "F-08",
+      "dimension": "functional",
+      "req_refs": ["REQ-11"],
+      "title": "经营转折点预警卡片点击一键下钻",
+      "operation_path": "点击顶部预警区的「2024Q3 应收账款周转显著放缓」与「2025Q1 综合毛利率迎来拐点修复」卡片。",
+      "expected_threshold": "点击后全局口径切回单季并定位至 2024Q3 或 2025Q1，同时杜邦趋势自动切至对应预警指标（DSO / 毛利率）。",
+      "yes_no_criterion": "点击两大经营转折点预警卡片是否均可一键定位至对应季度与指标？（是/否）",
+      "automated_check_id": "turning_point_2024Q3_ar_slowdown"
+    },
+    {
+      "id": "F-09",
+      "dimension": "functional",
+      "req_refs": ["REQ-12", "REQ-13"],
+      "title": "四组压力测试滑块、数值框与预设情景实时联动",
+      "operation_path": "分别拖动 4 个滑块、直接输入数字，以及依次点击「涨价+回款滞后压力」「精益降本+回款优化」「基准重置」。",
+      "expected_threshold": "滑块与输入框双向同步，6 张推演指标卡、风险研判条与对比条形图毫秒级实时更新；点基准重置全部归零。",
+      "yes_no_criterion": "压力测试四组参数滑块、数字直输与 3 个预设情景按钮是否全部实时联动重算？（是/否）",
+      "automated_check_id": "stress_ccc_and_balance"
+    },
+    {
+      "id": "F-10",
+      "dimension": "functional",
+      "req_refs": ["REQ-15"],
+      "title": "一键导出当期标准三表 UTF-8 BOM CSV",
+      "operation_path": "点击顶部「导出三表 CSV」按钮并检查下载文件内容。",
+      "expected_threshold": "成功触发 .csv 下载，文件以 UTF-8 BOM 开头，包含利润表、资产负债表、现金流量表全部科目及末尾勾稽校验行。",
+      "yes_no_criterion": "导出三表 CSV 功能是否生成含完整三表科目与勾稽结论的有效 CSV 文件？（是/否）",
+      "automated_check_id": "export_csv_valid"
+    },
+    {
+      "id": "F-11",
+      "dimension": "functional",
+      "req_refs": ["REQ-16"],
+      "title": "一键预览、复制并下载财务健康体检 Markdown 摘要",
+      "operation_path": "点击顶部「导出体检摘要」，在弹窗中检查正文并测试「复制 Markdown」「下载 .md 文件」与「Esc 关闭」。",
+      "expected_threshold": "弹窗展示含 KPI 表、三表勾稽误差、杜邦公式、自动预警与当前压力测试推演的结构化 Markdown，复制与下载均正常。",
+      "yes_no_criterion": "财务健康体检摘要弹窗是否完整生成结构化 Markdown 并支持复制、下载与 Esc 关闭？（是/否）",
+      "automated_check_id": "export_markdown_valid"
+    },
+    {
+      "id": "F-12",
+      "dimension": "functional",
+      "req_refs": ["REQ-17", "REQ-18"],
+      "title": "非法/越界输入防崩溃保护与全键盘操作可用",
+      "operation_path": "在压力测试输入框输入 999、-999 或非法字符，并用 Tab/Enter 操作杜邦节点和弹窗。",
+      "expected_threshold": "越界值被自动钳位至规定范围并展示中文保护提示，全页零 NaN/Infinity；键盘可完成焦点遍历、回车触发与 Esc 关闭。",
+      "yes_no_criterion": "输入非法/极端值时页面是否安全钳位提示且零报错，且关键交互支持纯键盘操作？（是/否）",
+      "automated_check_id": "stress_input_clamping"
+    },
+    {
+      "id": "Q-01",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-02"],
+      "title": "全部 12 季度及 3 财年资产负债恒等式精确平衡",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math。",
+      "expected_threshold": "2023Q1–2025Q4 共 12 季度与 FY2023–FY2025 共 3 财年均满足 |资产总计 - (负债合计 + 所有者权益合计)| <= 0.01 万元。",
+      "yes_no_criterion": "全部 12 个季度和 3 个财年的资产负债恒等式最大误差是否均 <= 0.01 万元？（是/否）",
+      "automated_check_id": "balance_sheet_identity_12q_3y"
+    },
+    {
+      "id": "Q-02",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-02"],
+      "title": "全部 12 季度及 3 财年现金流量表与货币资金严格勾稽",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math。",
+      "expected_threshold": "每期均满足 |期末货币资金 - (期初货币资金 + CFO + CFI + CFF)| <= 0.01 万元。",
+      "yes_no_criterion": "全部 12 个季度和 3 个财年的现金流三流勾稽最大误差是否均 <= 0.01 万元？（是/否）",
+      "automated_check_id": "cash_flow_identity_12q_3y"
+    },
+    {
+      "id": "Q-03",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-02"],
+      "title": "全部 12 季度及 3 财年未分配利润结转严格勾稽",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math。",
+      "expected_threshold": "每期均满足 |期末未分配利润 - (期初未分配利润 + 净利润 - 分配股利)| <= 0.01 万元。",
+      "yes_no_criterion": "全部 12 个季度和 3 个财年的未分配利润结转最大误差是否均 <= 0.01 万元？（是/否）",
+      "automated_check_id": "retained_earnings_identity_12q_3y"
+    },
+    {
+      "id": "Q-04",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-08"],
+      "title": "杜邦分析 ROE 恒等式精度达标",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math。",
+      "expected_threshold": "全部 12 季度及 3 财年均满足 |年化ROE - (销售净利率 × 年化总资产周转率 × 权益乘数)| <= 0.0001。",
+      "yes_no_criterion": "全部报告期的杜邦 ROE 三因子乘积误差是否均 <= 1e-4？（是/否）",
+      "automated_check_id": "dupont_roe_identity_12q_3y"
+    },
+    {
+      "id": "Q-05",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-07"],
+      "title": "净利润归因瀑布图因子之和严格等于净利变动差值",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math，遍历全部可比季度的 YoY 与 QoQ 瀑布图。",
+      "expected_threshold": "所有可比期间均满足 |Σ(7项因子贡献) - (本期净利润 - 基准期净利润)| <= 0.01 万元。",
+      "yes_no_criterion": "所有可比期的瀑布图因子之和与实际净利润差值误差是否均 <= 0.01 万元？（是/否）",
+      "automated_check_id": "waterfall_sum_closure_all_pairs"
+    },
+    {
+      "id": "Q-06",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-11"],
+      "title": "2024Q3 应收放缓与 2025Q1 毛利率修复两大转折点 100% 检出",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math 验证 detectTurningPoints 输出。",
+      "expected_threshold": "自动检出列表中必须精确包含 2024Q3（type=ar_turnover_slowdown，DSO>=82 且净现比<0.65）及 2025Q1（type=gross_margin_recovery，环比修复>=2.5pp）。",
+      "yes_no_criterion": "异常检测引擎是否 100% 自动检出 2024Q3 应收放缓预警与 2025Q1 毛利率修复拐点？（是/否）",
+      "automated_check_id": "turning_point_2025Q1_gm_recovery"
+    },
+    {
+      "id": "Q-07",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-12", "REQ-13"],
+      "title": "压力测试 CCC 公式、资产负债平衡与 60% 红线判定准确",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-math 验证 runStressTest 与 evaluateDebtRedline。",
+      "expected_threshold": "模拟 CCC 严格等于 simDSO + simDIO - simDPO；模拟资产负债表误差 <= 0.01 万元；原料成本 +10% 导致净利下降；资产负债率 >= 60% 时 redline.breached===true。",
+      "yes_no_criterion": "压力测试引擎的 CCC 计算、模拟三表平衡与 60% 资产负债率红线判定是否全部通过定量断言？（是/否）",
+      "automated_check_id": "stress_real_60pct_redline_breach"
+    },
+    {
+      "id": "Q-08",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-03"],
+      "title": "输入素材 100% 确定性复现且前后端数据零漂移",
+      "operation_path": "运行 python3 02_inputs/generate_financial_model.py --verify。",
+      "expected_threshold": "seed=1902 内存重算结果与 02_inputs/ 及 03_reference_solution/data/ 落盘文件 SHA-256 全部一致，exit code 0。",
+      "yes_no_criterion": "generate_financial_model.py --verify 是否全部文件 SHA-256 一致且返回退出码 0？（是/否）",
+      "automated_check_id": "sync_statements_12q.json"
+    },
+    {
+      "id": "Q-09",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-01"],
+      "title": "四部分目录齐全且干净环境 HTTP 200 零外部依赖",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-structure --check-compliance，并启动 python3 -m http.server 8090 -d 03_reference_solution 测试 curl HTTP 200。",
+      "expected_threshold": "01_prompt/02_inputs/03_reference_solution/04_rubric/README/LICENSE 全部齐全非空，代码零外部 HTTP/CDN 引用，静态资源全返回 HTTP 200。",
+      "yes_no_criterion": "四部分交付结构、零外部 CDN 合规扫描与干净环境 HTTP 200 校验是否全部通过？（是/否）",
+      "automated_check_id": "zero_external_http_cdn_in_code"
+    },
+    {
+      "id": "Q-10",
+      "dimension": "quantitative",
+      "req_refs": ["REQ-01"],
+      "title": "授权条款覆盖 AI 训练改写且生成唯一场景查重指纹",
+      "operation_path": "运行 node 04_rubric/verify_solution.mjs --check-compliance --check-uniqueness。",
+      "expected_threshold": "LICENSE_AND_PROVENANCE.md 包含 MIT 许可与 AI 模型训练/评测/改写授权条款，且生成 04_rubric/scenario_fingerprint.json（含 #01902、dashboard-financial-statements 及全仓 SHA-256）。",
+      "yes_no_criterion": "授权合规校验与场景唯一查重指纹生成是否全部返回 PASS（退出码 0）？（是/否）",
+      "automated_check_id": "scenario_fingerprint_written"
+    }
+  ]
+}

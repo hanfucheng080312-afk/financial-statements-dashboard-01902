@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明账通 LedgerLens CFO — 恒川精工集团三表联动与杜邦分析看板</title>
+  <link rel="stylesheet" href="./styles/cfo.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至核心分析区</a>
+
+  <!-- 顶部审计级导航控制栏 -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <rect width="36" height="36" rx="8" fill="#0F2942" />
+            <path d="M9 24V15M15 24V11M21 24V17M27 24V9" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="27" cy="9" r="2.6" fill="#34D399" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">明账通 <span class="brand-en">LedgerLens CFO</span></h1>
+          <p class="brand-sub">恒川精工集团（SYN-01902）· 制造业三表勾稽与杜邦分析工作台 · 单位：万元</p>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="period-controls">
+          <!-- 口径切换器 -->
+          <div class="segmented" role="tablist" aria-label="统计口径切换" id="scope-tabs">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-scope="quarter">单季</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scope="ytd">累计 YTD</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scope="annual">年度</button>
+          </div>
+
+          <!-- 期间选择器 -->
+          <label class="period-picker">
+            <span class="sr-only">选择报告期间</span>
+            <select id="period-select" aria-label="选择报告期间"></select>
+          </label>
+        </div>
+
+        <!-- 导出操作 -->
+        <div class="action-buttons">
+          <button type="button" class="btn btn-outline" id="btn-export-csv" title="导出当前期间完整三表 CSV">导出三表 CSV</button>
+          <button type="button" class="btn btn-primary" id="btn-export-md" title="导出并预览财务健康体检 Markdown 摘要">导出体检摘要</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 实时三表勾稽状态条 -->
+    <div class="reconcile-strip" id="reconcile-strip" aria-live="polite"></div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <!-- 错误/回退容器（默认隐藏） -->
+    <section id="load-error-banner" class="error-banner" hidden role="alert"></section>
+
+    <!-- 经营转折点与审计预警横幅 -->
+    <section class="alerts-section" aria-label="自动检出的经营转折点与审计预警">
+      <div class="alerts-grid" id="alerts-grid"></div>
+    </section>
+
+    <!-- 六维核心 KPI 卡片 -->
+    <section class="kpi-section" aria-label="核心财务 KPI 概览">
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- 核心可视化行 1：三大报表树形明细 + 净利归因瀑布图 -->
+    <section class="workspace-grid">
+      <!-- 模块 1：三大核心财务报表（可折叠树形表 + 公式气泡） -->
+      <article class="card card-statements" aria-labelledby="heading-statements">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-statements">一、三大核心财务报表联动明细</h2>
+            <p class="card-desc">悬停或键盘聚焦任意科目单元格查看精确会计公式、代入明细与跨表勾稽溯源</p>
+          </div>
+          <div class="statement-toolbar">
+            <div class="segmented segmented-sm" role="tablist" aria-label="财务报表切换" id="statement-tabs">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-stmt="is">利润表 IS</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stmt="bs">资产负债表 BS</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stmt="cfs">现金流量表 CFS</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-subbar">
+          <div class="search-box">
+            <label for="stmt-search" class="sr-only">搜索财务科目</label>
+            <input type="search" id="stmt-search" placeholder="筛选科目名称或公式关键字（如：应收、毛利、CFO）…" autocomplete="off" />
+          </div>
+          <div class="tree-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-expand-all">全部展开</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-collapse-all">全部折叠</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="财务报表数据表" tabindex="0">
+          <table class="fin-table" id="statement-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-name">财务科目（万元）</th>
+                <th scope="col" class="col-num" id="th-curr">本期</th>
+                <th scope="col" class="col-num" id="th-prev">上期</th>
+                <th scope="col" class="col-num">同比 YoY</th>
+                <th scope="col" class="col-num">环比 QoQ</th>
+                <th scope="col" class="col-num" id="th-share">占比</th>
+              </tr>
+            </thead>
+            <tbody id="statement-tbody"></tbody>
+          </table>
+        </div>
+        <p class="mobile-scroll-hint" aria-hidden="true">← 左右滑动查看同环比与占比列 →</p>
+
+        <!-- 底部固定公式审计条（同时支持悬停浮层与触屏/键盘固定阅读） -->
+        <div class="formula-inspector" id="formula-inspector" aria-live="polite">
+          <span class="inspector-tag">公式溯源</span>
+          <span class="inspector-text">将鼠标移至或键盘聚焦上方任意科目行，即刻显示完整会计公式与跨表勾稽路径。</span>
+        </div>
+      </article>
+
+      <!-- 模块 2：净利润变动归因 SVG 瀑布图 -->
+      <article class="card card-waterfall" aria-labelledby="heading-waterfall">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-waterfall">二、归母净利润变动归因瀑布图</h2>
+            <p class="card-desc">从基准期净利逐项拆解营收、成本、三费及税负贡献，严格满足 Σ因子 ≡ Δ净利润</p>
+          </div>
+          <div class="segmented segmented-sm" role="tablist" aria-label="瀑布图对比基准" id="waterfall-mode-tabs">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-wf-mode="yoy">同比 YoY 归因</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-wf-mode="qoq">环比 QoQ 归因</button>
+          </div>
+        </div>
+        <div class="chart-stage chart-stage-scroll" id="waterfall-stage"></div>
+        <p class="mobile-scroll-hint" aria-hidden="true">← 左右滑动查看完整瀑布图 →</p>
+        <div class="waterfall-drivers" id="waterfall-drivers"></div>
+        <div class="chart-footnote" id="waterfall-footnote"></div>
+      </article>
+    </section>
+
+    <!-- 核心可视化行 2：交互式杜邦分析树 + 现金流质量双轴图 -->
+    <section class="workspace-grid">
+      <!-- 模块 3：交互式杜邦分析树 + 联动 12 季度历史趋势 -->
+      <article class="card card-dupont" aria-labelledby="heading-dupont">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-dupont">三、交互式杜邦分析树（DuPont ROE）</h2>
+            <p class="card-desc">点击任意指标节点切换下方 12 季度历史走势，并支持一键定位至对应三表科目</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-jump-stmt">定位至报表科目 ↗</button>
+        </div>
+        <div class="chart-stage chart-stage-scroll" id="dupont-tree-stage"></div>
+        <p class="mobile-scroll-hint" aria-hidden="true">← 左右滑动点击杜邦节点 →</p>
+        <div class="dupont-selected-bar" id="dupont-selected-bar"></div>
+        <div class="chart-stage chart-stage-scroll trend-stage" id="dupont-trend-stage"></div>
+        <p class="mobile-scroll-hint" aria-hidden="true">← 左右滑动查看 12 季度历史走势 →</p>
+      </article>
+
+      <!-- 模块 4：现金流质量与自由现金流双轴图 -->
+      <article class="card card-cashflow" aria-labelledby="heading-cashflow">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-cashflow">四、现金流质量与自由现金流（FCF）双轴图</h2>
+            <p class="card-desc">对照经营现金流 CFO、自由现金流 FCF 与净现比（CFO/净利），点击任意柱体可切换至该期间</p>
+          </div>
+          <div class="segmented segmented-sm" role="tablist" aria-label="现金流视图粒度" id="cf-granularity-tabs">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-cf-gran="quarter">12 季度</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cf-gran="annual">3 财年</button>
+          </div>
+        </div>
+        <div class="chart-stage chart-stage-scroll" id="cashflow-stage"></div>
+        <p class="mobile-scroll-hint" aria-hidden="true">← 左右滑动查看全周期现金流 →</p>
+        <div class="cf-summary-strip" id="cf-summary-strip"></div>
+        <div class="cf-insights" id="cf-insights"></div>
+      </article>
+    </section>
+
+    <!-- 模块 5：营运资金与盈利敏感性压力测试台 -->
+    <section class="card card-stress" aria-labelledby="heading-stress">
+      <div class="card-header">
+        <div>
+          <h2 id="heading-stress">五、营运资金（CCC）与原材料成本压力测试台</h2>
+          <p class="card-desc">调节 DSO / DIO / DPO 周转天数与原材料成本波动，毫秒级推演自由现金流、流动性缺口与 60% 资产负债率红线</p>
+        </div>
+        <div class="preset-group" aria-label="压力测试预设情景">
+          <button type="button" class="btn btn-ghost btn-sm is-active" data-preset="base" aria-pressed="true">基准重置</button>
+          <button type="button" class="btn btn-warn btn-sm" data-preset="adverse" aria-pressed="false">涨价+回款滞后压力</button>
+          <button type="button" class="btn btn-good btn-sm" data-preset="lean" aria-pressed="false">精益降本+回款优化</button>
+        </div>
+      </div>
+
+      <div id="stress-validation-msg" class="validation-toast" hidden role="status" aria-live="polite"></div>
+
+      <div class="stress-layout">
+        <!-- 左侧 4 组参数滑块 + 数字直输 -->
+        <div class="stress-controls">
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="input-dso">应收账款周转天数变动 (ΔDSO)</label>
+              <div class="num-input-wrap">
+                <input type="number" id="input-dso" min="-25" max="35" step="1" value="0" aria-label="ΔDSO 天数" />
+                <span>天</span>
+              </div>
+            </div>
+            <div class="slider-track-wrap">
+              <output class="slider-thumb-pill is-base" id="pill-dso" for="range-dso" aria-hidden="true">0 天</output>
+              <input type="range" id="range-dso" min="-25" max="35" step="1" value="0" aria-label="ΔDSO 滑块" />
+            </div>
+            <div class="slider-ticks slider-ticks-abs"><span class="tick-left">-25天<span class="tick-note">（加速回款）</span></span><span class="tick-zero" style="left:41.67%">基准 0</span><span class="tick-right">+35天<span class="tick-note">（账期拉长）</span></span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="input-dio">存货周转天数变动 (ΔDIO)</label>
+              <div class="num-input-wrap">
+                <input type="number" id="input-dio" min="-25" max="35" step="1" value="0" aria-label="ΔDIO 天数" />
+                <span>天</span>
+              </div>
+            </div>
+            <div class="slider-track-wrap">
+              <output class="slider-thumb-pill is-base" id="pill-dio" for="range-dio" aria-hidden="true">0 天</output>
+              <input type="range" id="range-dio" min="-25" max="35" step="1" value="0" aria-label="ΔDIO 滑块" />
+            </div>
+            <div class="slider-ticks slider-ticks-abs"><span class="tick-left">-25天<span class="tick-note">（精益去库）</span></span><span class="tick-zero" style="left:41.67%">基准 0</span><span class="tick-right">+35天<span class="tick-note">（库存积压）</span></span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="input-dpo">应付账款周转天数变动 (ΔDPO)</label>
+              <div class="num-input-wrap">
+                <input type="number" id="input-dpo" min="-20" max="25" step="1" value="0" aria-label="ΔDPO 天数" />
+                <span>天</span>
+              </div>
+            </div>
+            <div class="slider-track-wrap">
+              <output class="slider-thumb-pill is-base" id="pill-dpo" for="range-dpo" aria-hidden="true">0 天</output>
+              <input type="range" id="range-dpo" min="-20" max="25" step="1" value="0" aria-label="ΔDPO 滑块" />
+            </div>
+            <div class="slider-ticks slider-ticks-abs"><span class="tick-left">-20天<span class="tick-note">（加速付款）</span></span><span class="tick-zero" style="left:44.44%">基准 0</span><span class="tick-right">+25天<span class="tick-note">（延长账期）</span></span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="input-mat">原材料采购成本变动</label>
+              <div class="num-input-wrap">
+                <input type="number" id="input-mat" min="-10" max="10" step="0.5" value="0" aria-label="原材料成本变动百分比" />
+                <span>%</span>
+              </div>
+            </div>
+            <div class="slider-track-wrap">
+              <output class="slider-thumb-pill is-base" id="pill-mat" for="range-mat" aria-hidden="true">0.0%</output>
+              <input type="range" id="range-mat" min="-10" max="10" step="0.5" value="0" aria-label="原材料成本变动滑块" />
+            </div>
+            <div class="slider-ticks slider-ticks-abs"><span class="tick-left">-10%<span class="tick-note">（原料降价）</span></span><span class="tick-zero" style="left:50%">基准 0%</span><span class="tick-right">+10%<span class="tick-note">（原料大涨）</span></span></div>
+          </div>
+        </div>
+
+        <!-- 右侧实时推演结果 + 对比 SVG -->
+        <div class="stress-output">
+          <div class="stress-risk-banner" id="stress-risk-banner" aria-live="polite"></div>
+          <div class="stress-metrics-grid" id="stress-metrics-grid"></div>
+          <div class="stress-chart-wrap" id="stress-chart-stage"></div>
+          <p class="mobile-scroll-hint" aria-hidden="true">← 左右滑动查看完整对比条形图 →</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <span>明账通 LedgerLens CFO · 场景 `#01902`（恒川精工集团 100% 合成脱敏财务数据集，seed=1902）</span>
+      <span>纯原生 HTML5 / CSS3 / ES2022 / SVG · 零外部 CDN 依赖 · MIT 许可</span>
+    </div>
+  </footer>
+
+  <!-- 悬浮气泡（SVG 图表与表格单元格共用） -->
+  <div id="floating-tooltip" class="floating-tooltip" role="tooltip" hidden></div>
+
+  <!-- Markdown 审计体检摘要弹窗 -->
+  <div id="md-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="md-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="md-modal-title">财务健康体检 Markdown 摘要预览</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-modal" aria-label="关闭预览弹窗">关闭 ✕</button>
+      </div>
+      <pre class="modal-code" id="md-preview-text"></pre>
+      <div class="modal-foot">
+        <span id="md-copy-status" class="copy-status" aria-live="polite"></span>
+        <div class="action-buttons">
+          <button type="button" class="btn btn-outline" id="btn-copy-md">复制 Markdown</button>
+          <button type="button" class="btn btn-primary" id="btn-download-md">下载 .md 文件</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

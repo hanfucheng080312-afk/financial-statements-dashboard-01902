@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860">
+  <style>
+    text { font-family: "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+    .h1 { font-size: 18px; font-weight: 700; fill: #0F2942; }
+    .h2 { font-size: 13px; font-weight: 700; fill: #0F2942; }
+    .sub { font-size: 11px; fill: #526074; }
+    .tag { font-size: 10.5px; font-weight: 700; fill: #1D5B9B; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+  <rect width="1200" height="860" fill="#F4F6FA" />
+  <rect x="20" y="16" width="1160" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="36" y="42" class="h1">明账通 LedgerLens CFO — 视觉架构线框图与设计令牌参考稿（#01902）</text>
+  <text x="1164" y="42" text-anchor="end" class="sub">桌面 ≥1280px 双栏 · 平板 768–1279px 单栏 · 移动 &lt;768px 2列KPI+横滑表图</text>
+
+  <!-- Zone 1: Topbar + Reconciliation Strip -->
+  <rect x="20" y="72" width="1160" height="54" rx="8" fill="#FFFFFF" stroke="#1D5B9B" stroke-width="1.5" />
+  <text x="36" y="96" class="h2">Zone 1 · 顶部审计级导航控制栏（REQ-01 / REQ-03 / REQ-15 / REQ-16）</text>
+  <text x="36" y="114" class="sub">左侧：品牌标识 + 恒川精工集团（SYN-01902） ｜ 右侧：单季/累计YTD/年度切换器 · 期间下拉 · 导出三表CSV · 导出体检摘要</text>
+  <rect x="20" y="128" width="1160" height="28" rx="4" fill="#0F2942" />
+  <text x="36" y="146" font-size="11" font-weight="700" fill="#6EE7B7">✓ 三表严格勾稽平衡（REQ-02）</text>
+  <text x="235" y="146" font-size="11" fill="#E2E8F0">资产≡负债+权益差额 ≤0.01万 ｜ 期末现金≡期初+三流差额 ≤0.01万 ｜ 未分配利润结转差额 ≤0.01万 ｜ 杜邦ROE误差 ≤0.0001</text>
+
+  <!-- Zone 2: Turning Points Alerts -->
+  <rect x="20" y="168" width="572" height="52" rx="8" fill="#FEF2F2" stroke="#FECACA" />
+  <text x="36" y="190" class="h2" fill="#B42318">Zone 2A · 2024Q3 应收账款周转放缓预警（REQ-11）</text>
+  <text x="36" y="208" class="sub">DSO 跃升至 ~89.2 天 · 净现比跌破警戒线 · 点击一键下钻至 2024Q3 &amp; DSO 趋势</text>
+  <rect x="608" y="168" width="572" height="52" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+  <text x="624" y="190" class="h2" fill="#0A785B">Zone 2B · 2025Q1 综合毛利率修复拐点（REQ-11）</text>
+  <text x="624" y="208" class="sub">毛利率环比修复 +3.95pp · 点击一键下钻至 2025Q1 &amp; 毛利率趋势</text>
+
+  <!-- Zone 3: 6 KPI Cards -->
+  <g>
+    <rect x="20" y="232" width="184" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="32" y="254" class="tag">KPI 1 · 营业收入</text>
+    <text x="32" y="274" class="sub">主值(万元) + 同环比</text>
+    <text x="32" y="292" class="sub">+ 12Q 迷你折线 SVG</text>
+
+    <rect x="215" y="232" width="184" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="227" y="254" class="tag">KPI 2 · 归母净利润</text>
+    <text x="227" y="274" class="sub">主值(万元) + 同环比</text>
+    <text x="227" y="292" class="sub">+ 12Q 迷你折线 SVG</text>
+
+    <rect x="410" y="232" width="184" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="422" y="254" class="tag">KPI 3 · 综合毛利率</text>
+    <text x="422" y="274" class="sub">主值(%) + pp 变动</text>
+    <text x="422" y="292" class="sub">+ 12Q 迷你折线 SVG</text>
+
+    <rect x="605" y="232" width="184" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="617" y="254" class="tag">KPI 4 · 年化 ROE</text>
+    <text x="617" y="274" class="sub">主值(%) + pp 变动</text>
+    <text x="617" y="292" class="sub">+ 12Q 迷你折线 SVG</text>
+
+    <rect x="800" y="232" width="184" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="812" y="254" class="tag">KPI 5 · 自由现金流</text>
+    <text x="812" y="274" class="sub">主值(万元) + 同环比</text>
+    <text x="812" y="292" class="sub">+ 12Q 迷你折线 SVG</text>
+
+    <rect x="995" y="232" width="185" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="1007" y="254" class="tag">KPI 6 · CCC 周期</text>
+    <text x="1007" y="274" class="sub">主值(天·越短越优)</text>
+    <text x="1007" y="292" class="sub">+ 12Q 迷你折线 SVG</text>
+  </g>
+
+  <!-- Zone 4 Row 1: Statements + Waterfall -->
+  <rect x="20" y="316" width="632" height="178" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="36" y="340" class="h2">模块 1 · 三大核心财务报表联动树形表（REQ-05 / REQ-06）</text>
+  <text x="36" y="358" class="sub">IS / BS / CFS 切换 · 关键字实时过滤 · 分组折叠/展开 · tabular-nums 等宽右对齐</text>
+  <rect x="36" y="370" width="600" height="76" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="50" y="394" class="mono">财务科目(万元)        本期        对比期       同比YoY     环比QoQ     占比%</text>
+  <line x1="44" y1="404" x2="628" y2="404" stroke="#CBD5E1" />
+  <text x="50" y="424" class="sub">悬停/键盘聚焦任意科目单元格 → 浮层气泡 + 底部公式溯源条实时显示公式、代入计算与跨表勾稽</text>
+  <rect x="36" y="454" width="600" height="28" rx="4" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="48" y="472" class="tag">固定公式溯源条：公式 ｜ 当期代入计算 ｜ 跨表勾稽路径</text>
+
+  <rect x="668" y="316" width="512" height="178" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="684" y="340" class="h2">模块 2 · 净利润变动归因 SVG 瀑布图（REQ-07）</text>
+  <text x="684" y="358" class="sub">YoY / QoQ 基准切换 · 严格满足 Σ7项因子 ≡ Δ净利润（误差 ≤0.01万）</text>
+  <rect x="684" y="370" width="480" height="76" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="700" y="404" class="sub">基准净利 → 营收 → 成本 → 研发 → 销售 → 管理 → 财务/其他 → 税负 → 本期净利</text>
+  <text x="700" y="426" class="sub">零轴基线 · 阶梯虚线连接 · 绿增红减 · 点击柱体高亮锁定</text>
+  <rect x="684" y="454" width="480" height="28" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="696" y="472" class="sub">Top 正/负驱动因子摘要卡 + 闭合校验 PASS 脚注</text>
+
+  <!-- Zone 4 Row 2: DuPont + Cash Flow -->
+  <rect x="20" y="506" width="632" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="36" y="530" class="h2">模块 3 · 交互式杜邦分析树 + 12 季度趋势联动（REQ-08 / REQ-09）</text>
+  <text x="36" y="548" class="sub">1→3→6 三级拓扑树（ROE = 净利率 × 总资产周转率 × 权益乘数）+ 恒等式误差 ≤1e-4</text>
+  <rect x="36" y="560" width="600" height="54" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="336" y="591" text-anchor="middle" class="sub">[年化ROE] → [销售净利率] × [总资产周转率] × [权益乘数] → [毛利率 / 费用率 / DSO / DIO / 负债率 / 流动比率]</text>
+  <rect x="36" y="622" width="600" height="42" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="48" y="647" class="tag">点击任意节点 → 同步刷新 2023Q1–2025Q4 历史趋势折线 SVG + 「定位至报表科目 ↗」高亮跳转</text>
+
+  <rect x="668" y="506" width="512" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="684" y="530" class="h2">模块 4 · 现金流质量与 FCF 双轴 SVG 图（REQ-10）</text>
+  <text x="684" y="548" class="sub">左轴 CFO/FCF 分组柱（万元）· 右轴净现比折线（倍）· 双轴共零基线</text>
+  <rect x="684" y="560" width="480" height="62" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="700" y="586" class="sub">12 季度 / 3 财年切换 · 1.0x 现金质量健康线 · 2024Q3 异常红圈标记</text>
+  <text x="700" y="608" class="sub">点击柱体或折线点联动切换全局期间</text>
+  <rect x="684" y="630" width="480" height="34" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="696" y="651" class="sub">当期 CFO / FCF / 净现比统计条 + 12 季度现金质量审计洞察</text>
+
+  <!-- Zone 5: Stress Testing Workbench -->
+  <rect x="20" y="688" width="1160" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="36" y="712" class="h2">模块 5 · 营运资金（CCC）与原材料成本压力测试台（REQ-12 / REQ-13 / REQ-14 / REQ-17）</text>
+  <rect x="36" y="724" width="460" height="64" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="50" y="746" class="sub">4 组双向滑块+直输（带非对称 0 点标尺与越界钳位保护）：</text>
+  <text x="50" y="766" class="mono">ΔDSO[-25,+35] · ΔDIO[-25,+35] · ΔDPO[-20,+25] · 原料成本[-10%,+10%]</text>
+  <rect x="512" y="724" width="652" height="64" rx="6" fill="#FEF2F2" stroke="#FECACA" />
+  <text x="526" y="746" class="h2" fill="#B42318">实时推演区：60% 资产负债率红线 + 20,000万安全现金底线 + 3 预设情景</text>
+  <text x="526" y="766" class="sub">6 项实时推演 KPI（CCC/营运资金现金/FCF/毛利率/净利/模拟现金）+ 基准 vs 模拟对比 SVG 条形图</text>
+
+  <!-- Design Tokens Bar -->
+  <rect x="20" y="814" width="1160" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="36" y="835" class="h2">设计令牌 (WCAG AA ≥4.5:1)：</text>
+  <rect x="228" y="823" width="14" height="14" rx="3" fill="#0F2942" /><text x="247" y="835" class="mono">主色 #0F2942</text>
+  <rect x="362" y="823" width="14" height="14" rx="3" fill="#1D5B9B" /><text x="381" y="835" class="mono">分析蓝 #1D5B9B</text>
+  <rect x="506" y="823" width="14" height="14" rx="3" fill="#0A785B" /><text x="525" y="835" class="mono">正向绿 #0A785B</text>
+  <rect x="650" y="823" width="14" height="14" rx="3" fill="#C83E3B" /><text x="669" y="835" class="mono">风险红 #C83E3B</text>
+  <rect x="794" y="823" width="14" height="14" rx="3" fill="#B45309" /><text x="813" y="835" class="mono">警示琥珀 #B45309</text>
+  <rect x="954" y="823" width="14" height="14" rx="3" fill="#F4F6FA" stroke="#CBD5E1" /><text x="973" y="835" class="mono">纸白底 #F4F6FA</text>
+</svg>
